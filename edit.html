@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعديل الأسئلة — كنز القيمة المنزلية</title>
+<link rel="icon" type="image/svg+xml" href="assets/chest.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a2410;--ink2:#6b4a22;--paper:#fff8e7;--gold:#ffc83d;--gold2:#f59e0b;--mint:#22c55e;--red:#e23d3d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:repeating-linear-gradient(0deg,transparent 0 80px,rgba(122,82,48,.08) 80px 81px),repeating-linear-gradient(90deg,transparent 0 80px,rgba(122,82,48,.08) 80px 81px),#f4e4bc;padding-bottom:120px}
+@media (max-width:640px){header{position:static}}
+button,input,textarea{font-family:inherit}
+header{position:sticky;top:0;z-index:5;padding:12px 4vw;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  background:rgba(255,248,231,.9);backdrop-filter:blur(14px);box-shadow:0 2px 12px rgba(58,36,16,.15)}
+h1{font-family:'Lalezar',cursive;font-weight:400;font-size:clamp(20px,2.8vw,32px);display:flex;align-items:center;gap:12px}
+.school{display:grid;place-items:center;background:#fff;border-radius:99px;padding:6px 14px;box-shadow:0 2px 8px rgba(58,36,16,.18)}
+.school img{height:34px;width:auto;display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:0;cursor:pointer;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;
+  background:#fff;box-shadow:inset 0 0 0 1.5px #e9c37a;display:inline-flex;align-items:center;gap:6px;transition:background .15s,transform .1s}
+.btn:hover{background:#fff4d6}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,#fff3b0,var(--gold) 55%,var(--gold2));box-shadow:0 4px 0 #b4650a}
+.btn.danger:hover{background:#ffe1e1}
+main{width:min(920px,92vw);margin:26px auto 0;display:flex;flex-direction:column;gap:22px}
+.intro{background:rgba(255,255,255,.8);border-radius:18px;padding:16px 20px;line-height:1.9;font-weight:500;box-shadow:0 4px 14px rgba(58,36,16,.1)}
+.intro b{color:#b45309}
+.q{background:var(--paper);border-radius:22px;padding:18px 20px 22px;
+  box-shadow:0 0 0 3px #fff,0 0 0 6px #e9c37a,0 14px 30px rgba(90,50,0,.18);display:flex;flex-direction:column;gap:14px}
+.q.bad{box-shadow:0 0 0 3px #fff,0 0 0 6px #f87171,0 14px 30px rgba(90,50,0,.18)}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{font-weight:900;font-size:17px;background:#a3221a;color:#fff7df;padding:6px 18px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.warn{color:#b91c1c;font-weight:800;font-size:14px}
+.qhead .sp{flex:1}
+.icon{width:38px;height:38px;border-radius:10px;border:0;cursor:pointer;font-size:17px;background:#fff;box-shadow:inset 0 0 0 1.5px #e9c37a;color:var(--ink)}
+.icon:hover{background:#fff4d6}
+.icon:disabled{opacity:.3;cursor:default}
+.icon.del:hover{background:#ffe1e1}
+label.lbl{font-weight:800;font-size:15px;color:var(--ink2);display:block;margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{border:0;cursor:pointer;border-radius:999px;padding:8px 15px;font-weight:800;font-size:15px;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1.5px #e9c37a}
+.pills button.on{background:var(--ink);color:#fff;box-shadow:none}
+input[type=text],textarea{width:100%;border:0;border-radius:12px;padding:11px 14px;font-size:18px;font-weight:700;color:var(--ink);background:#fff;outline:none;
+  box-shadow:inset 0 0 0 1.5px #ead7ad}
+input[type=text]:focus,textarea:focus{box-shadow:0 0 0 3px var(--mint)}
+textarea{resize:vertical;min-height:52px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:13px;color:var(--ink2);opacity:.85;font-weight:500;margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{border-radius:16px;padding:10px;background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;gap:8px;transition:box-shadow .2s}
+.opt input{text-align:center;font-size:22px;font-weight:900}
+.opt .symbox{background:#fff;border-radius:12px;text-align:center;font-family:'Lalezar',cursive;font-size:34px;line-height:1.4;direction:ltr;unicode-bidi:isolate}
+.opt .pick{border:0;cursor:pointer;border-radius:10px;padding:7px;font-weight:800;font-size:14px;color:#fff;background:rgba(0,0,0,.22)}
+.opt.right{box-shadow:0 0 0 4px #fff,0 0 22px var(--mint)}
+.opt.right .pick{background:#fff;color:#0f7a43}
+.nums{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nums input{width:90px;text-align:center;font-size:22px;font-weight:900}
+.add{align-self:center;font-size:18px;padding:14px 26px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .3s;z-index:20;
+  background:var(--ink);color:#fff;font-weight:900;padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.saved{font-size:14px;font-weight:700;opacity:.75}
+footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:10px;font-weight:800;background:rgba(255,248,231,.9);box-shadow:0 -2px 10px rgba(58,36,16,.1)}
+@media (max-width:640px){.opts{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="school"><img src="assets/school-logo.png" alt="مدارس التربية النموذجية"></span><img src="assets/chest.svg" alt="" style="height:1.2em"> تعديل أسئلة كنز القيمة المنزلية</h1>
+  <div class="tools">
+    <span class="saved" id="saved">✓ يُحفظ تلقائيًا</span>
+    <a class="btn primary" href="index.html">▶ جرّبي اللعبة</a>
+    <button class="btn" id="linkBtn">🔗 نسخ رابط اللعبة</button>
+    <button class="btn" id="dlBtn">⬇ تنزيل ملف الأسئلة</button>
+    <label class="btn" style="cursor:pointer">⬆ فتح ملف أسئلة<input type="file" id="fileIn" accept=".json,application/json" hidden></label>
+    <button class="btn danger" id="resetBtn">↺ الأسئلة الأصلية</button>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    اختاري <b>نوع السؤال</b>، ثم اكتبي نصه وخياراته الثلاثة، واضغطي <b>«هذه الإجابة الصحيحة»</b> تحت الخيار الصحيح.
+    اكتبي <b>؟</b> مكان الفراغ في المسألة أو النمط. الأرقام تتحول تلقائيًا إلى أرقام عربية، والتعديلات تُحفظ على هذا الجهاز مباشرة.
+    <b>المجموعة</b> تظهر في شاشة البداية لتختار الطالبة قسمًا من الأسئلة.
+    لمشاركة أسئلتك مع الطالبات استخدمي <b>«نسخ رابط اللعبة»</b>، أو احفظيها كملف بزر <b>«تنزيل ملف الأسئلة»</b>.
+  </div>
+  <div id="list" style="display:contents"></div>
+  <button class="btn primary add" id="addBtn">＋ إضافة سؤال جديد</button>
+</main>
+
+<footer>الأستاذة: نشوى هبرة</footer>
+<div class="toast" id="toast"></div>
+
+<script src="questions.js"></script>
+<script>
+const PV = window.PVQuestions;
+const OPT_COLORS = ['#c98209', '#c98209', '#c98209'];
+const TYPES = [['text', 'سؤال / نمط'], ['place', 'جدول عشرات وآحاد'], ['digit', 'الرقم الملوّن'], ['compare', 'مقارنة عددين'], ['order', 'ترتيب أعداد'], ['estimate', 'تقدير بالصور'], ['shapes', 'نمط أشكال']];
+const KIND_NAMES = [['pencils', 'أقلام'], ['balls', 'كرات'], ['flowers', 'زهور'], ['grapes', 'عنب']];
+const SHAPE_NAMES = [['star', 'نجوم'], ['triangle', 'مثلثات'], ['square', 'مربعات'], ['circle', 'دوائر']];
+const SYMS = ['>', '=', '<'];
+const ar = PV.toArabic;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const $ = id => document.getElementById(id);
+
+let Q = PV.loadSaved() || PV.defaults();
+
+function blank(group) {
+  return PV.normalize([{ group: group || '', type: 'text', text: '', expr: '', options: ['', '', ''], answer: 0 }])[0];
+}
+function problems(q) {
+  const out = [];
+  if (!q.text.trim()) out.push('نص السؤال فارغ');
+  if (q.type === 'order') {
+    if (q.nums.filter(n => n.trim()).length < 2) out.push('اكتبي عددين على الأقل');
+    return out;
+  }
+  if ((q.type === 'place' || q.type === 'digit') && !/^[٠-٩]{2}$/.test(q.num)) out.push('اكتبي عددًا من رقمين');
+  if (q.more.some(m => m.options.filter(o => o.trim()).length < 2 || !m.options[m.answer]?.trim())) out.push('أكملي خيارات كل الفراغات');
+  if (q.type === 'shapes' && q.counts.filter(c => c === '؟').length !== 1) out.push('اكتبي ؟ في خانة واحدة فقط');
+  if (q.type === 'compare' && (!q.a || !q.b)) out.push('اكتبي العددين');
+  if (q.type !== 'compare') {
+    if (q.options.filter(o => o.trim()).length < 2) out.push('اكتبي خيارين على الأقل');
+    if (!q.options[q.answer]?.trim()) out.push('الإجابة الصحيحة فارغة');
+  }
+  return out;
+}
+
+let saveT;
+function save() {
+  PV.save(Q);
+  $('saved').textContent = '… جارٍ الحفظ';
+  clearTimeout(saveT);
+  saveT = setTimeout(() => ($('saved').textContent = '✓ تم الحفظ'), 350);
+}
+
+function render() {
+  $('list').innerHTML = Q.map((q, i) => {
+    const issues = problems(q);
+    let extra = '';
+    if (q.type === 'text') {
+      extra = `<div><label class="lbl">المسألة أو النمط (اختياري)</label>
+        <input type="text" data-f="expr" value="${esc(q.expr)}" placeholder="مثال: ١٢ ، ؟ ، ١٤">
+        <div class="hint">تُقرأ من اليمين لليسار. افصلي بين الأعداد بمسافة، واكتبي ؟ مكان كل فراغ (لكل فراغ خياراته)، و | لبدء سطر جديد. يمكنك كتابة 12 , ? , 14 وتتحول تلقائيًا.</div></div>`;
+    } else if (q.type === 'place') {
+      extra = `<div><label class="lbl">العدد</label><input type="text" data-f="num" value="${esc(q.num)}" placeholder="مثال: ١٦" style="max-width:200px">
+        <div class="hint">يظهر في اللعبة هكذا: العدد = … آحاد + … عشرات. الطالبة تملأ الفراغ الأول ثم الثاني.</div></div>`;
+    } else if (q.type === 'digit') {
+      extra = `<div class="grid2">
+        <div><label class="lbl">العدد</label><input type="text" data-f="num" value="${esc(q.num)}" placeholder="مثال: ١٦"></div>
+        <div><label class="lbl">الرقم الملوّن بالأحمر</label>
+          <div class="pills"><button data-ask="ones" class="${q.ask === 'ones' ? 'on' : ''}">الآحاد</button><button data-ask="tens" class="${q.ask === 'tens' ? 'on' : ''}">العشرات</button></div></div>
+      </div>`;
+    } else if (q.type === 'compare') {
+      extra = `<div class="grid2">
+        <div><label class="lbl">العدد الأيمن</label><input type="text" data-f="a" value="${esc(q.a)}"></div>
+        <div><label class="lbl">العدد الأيسر</label><input type="text" data-f="b" value="${esc(q.b)}"></div>
+      </div><div class="hint">تظهر الإشارة بين العددين كما في الكتاب: الفتحة جهة العدد الأكبر.</div>`;
+    } else if (q.type === 'estimate') {
+      extra = `<div><label class="lbl">الصورة</label>
+          <div class="pills">${KIND_NAMES.map(([k, t]) => `<button data-kind="${k}" class="${q.kind === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+        <div><label class="lbl">الكلام تحت الصورة المرجعية</label><input type="text" data-f="ref" value="${esc(q.ref)}" placeholder="مثال: ١٠ أقلام" style="max-width:320px"></div>
+        <div class="hint">الصور من عرض المعلمة: صورة «؟» التي تقدّرها الطالبة، وبجانبها الصورة المرجعية.</div>`;
+    } else if (q.type === 'shapes') {
+      extra = `<div><label class="lbl">الشكل</label>
+          <div class="pills">${SHAPE_NAMES.map(([k, t]) => `<button data-shape="${k}" class="${q.shape === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+        <div><label class="lbl">أعداد الأشكال في النمط (من اليمين لليسار)</label>
+        <div class="nums">${q.counts.map((n, k) => `<input type="text" data-f="c${k}" value="${esc(n)}">`).join('')}
+          ${q.counts.length < 6 ? `<button class="icon" data-act="addcount" title="إضافة مجموعة">＋</button>` : ''}
+          ${q.counts.length > 2 ? `<button class="icon" data-act="delcount" title="حذف آخر مجموعة">－</button>` : ''}</div>
+        <div class="hint">اكتبي ؟ مكان المجموعة الناقصة. تُرسم بخط متقطع، وتكتمل عندما تختار الطالبة الإجابة الصحيحة.</div></div>`;
+    } else {
+      extra = `<div><label class="lbl">الأعداد (بأي ترتيب، تُخلط تلقائيًا في اللعبة)</label>
+        <div class="nums">${q.nums.map((n, k) => `<input type="text" data-f="n${k}" value="${esc(n)}">`).join('')}
+          ${q.nums.length < 6 ? `<button class="icon" data-act="addnum" title="إضافة عدد">＋</button>` : ''}
+          ${q.nums.length > 2 ? `<button class="icon" data-act="delnum" title="حذف آخر عدد">－</button>` : ''}</div></div>
+        <div><label class="lbl">الترتيب</label><div class="pills">
+          <button data-dir="asc" class="${q.dir === 'asc' ? 'on' : ''}">تصاعدي (من الأصغر)</button>
+          <button data-dir="desc" class="${q.dir === 'desc' ? 'on' : ''}">تنازلي (من الأكبر)</button></div></div>`;
+    }
+    const optSet = (list, right, f, pick, label) => `<div><label class="lbl">${label}</label>
+      <div class="opts">${list.map((o, k) => `
+        <div class="opt ${right === k ? 'right' : ''}" style="--c:${OPT_COLORS[k]}">
+          ${q.type === 'compare' ? `<div class="symbox">${esc(o)}</div>` : `<input type="text" data-f="${f}${k}" value="${esc(o)}" placeholder="الخيار ${ar(k + 1)}">`}
+          <button class="pick" data-${pick}="${k}">${right === k ? '✓ الإجابة الصحيحة' : 'هذه الإجابة الصحيحة'}</button>
+        </div>`).join('')}</div></div>`;
+    const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
+    const setLabel = k => q.type === 'place' ? `خيارات الفراغ ${ORD[k]} (${k ? 'العشرات' : 'الآحاد'})`
+      : q.more.length ? `خيارات الفراغ ${ORD[k] || ar(k + 1)}` : q.type === 'compare' ? 'الإشارة الصحيحة' : 'الخيارات';
+    const opts = q.type === 'order' ? ''
+      : optSet(q.options, q.answer, 'o', 'pick', setLabel(0)) + q.more.map((m, k) => optSet(m.options, m.answer, `m${k}_`, `mpick${k}`, setLabel(k + 1))).join('');
+    return `<section class="q ${issues.length ? 'bad' : ''}" data-i="${i}">
+      <div class="qhead">
+        <span class="num">السؤال ${ar(i + 1)}</span>
+        ${issues.length ? `<span class="warn">⚠ ${issues.join(' · ')}</span>` : ''}
+        <span class="sp"></span>
+        <button class="icon" data-act="up" title="نقل للأعلى" ${i === 0 ? 'disabled' : ''}>▲</button>
+        <button class="icon" data-act="down" title="نقل للأسفل" ${i === Q.length - 1 ? 'disabled' : ''}>▼</button>
+        <button class="icon" data-act="dup" title="نسخ السؤال">⧉</button>
+        <button class="icon del" data-act="del" title="حذف السؤال" ${Q.length === 1 ? 'disabled' : ''}>🗑</button>
+      </div>
+      <div><label class="lbl">نوع السؤال</label>
+        <div class="pills">${TYPES.map(([k, t]) => `<button data-type="${k}" class="${q.type === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+      <div class="grid2">
+        <div><label class="lbl">نص السؤال</label><textarea data-f="text" rows="2" placeholder="اكتبي السؤال هنا…">${esc(q.text)}</textarea></div>
+        <div><label class="lbl">المجموعة (اختياري)</label><input type="text" data-f="group" value="${esc(q.group)}" placeholder="مثال: الأنماط"></div>
+      </div>
+      ${extra}
+      ${opts}
+    </section>`;
+  }).join('');
+}
+
+function setField(q, f, v) {
+  if (['text', 'expr', 'group', 'num', 'a', 'b'].includes(f)) q[f] = v;
+  else if (f[0] === 'o') q.options[+f[1]] = v;
+  else if (f[0] === 'm') { const [k, j] = f.slice(1).split('_'); q.more[+k].options[+j] = v; }
+  else if (f[0] === 'c') q.counts[+f[1]] = v;
+  else if (f === 'count' || f === 'ref') q[f] = v;
+  else if (f[0] === 'n') q.nums[+f[1]] = v;
+}
+
+const list = $('list');
+list.addEventListener('input', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const q = Q[+e.target.closest('.q').dataset.i];
+  setField(q, f, e.target.value);
+  save();
+});
+list.addEventListener('change', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const q = Q[+e.target.closest('.q').dataset.i];
+  const i = +e.target.closest('.q').dataset.i;
+  setField(q, f, f === 'text' || f === 'group' ? ar(e.target.value) : ar(e.target.value).trim());
+  Q[i] = PV.normalize([q])[0];   // عدد الفراغات قد يتغيّر
+  save(); render();
+});
+list.addEventListener('click', e => {
+  const sec = e.target.closest('.q'); if (!sec) return;
+  const i = +sec.dataset.i, q = Q[i];
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.type) {
+    const was = q.type; q.type = b.dataset.type;
+    if (q.type === 'compare') { q.options = SYMS.slice(); q.answer = Math.min(q.answer, 2); }
+    else if (was === 'compare') { q.options = ['', '', '']; q.answer = 0; }
+  }
+  else if (b.dataset.pick) { q.answer = +b.dataset.pick; }
+  else if (Object.keys(b.dataset).some(k => k.startsWith('mpick'))) { const k = Object.keys(b.dataset).find(k => k.startsWith('mpick')); q.more[+k.slice(5)].answer = +b.dataset[k]; }
+  else if (b.dataset.kind) { q.kind = b.dataset.kind; }
+  else if (b.dataset.shape) { q.shape = b.dataset.shape; }
+  else if (b.dataset.act === 'addcount') { q.counts.push(''); }
+  else if (b.dataset.act === 'delcount') { q.counts.pop(); }
+  else if (b.dataset.ask) { q.ask = b.dataset.ask; }
+  else if (b.dataset.dir) { q.dir = b.dataset.dir; }
+  else if (b.dataset.act === 'addnum') { q.nums.push(''); }
+  else if (b.dataset.act === 'delnum') { q.nums.pop(); }
+  else if (b.dataset.act === 'up' && i > 0) { [Q[i - 1], Q[i]] = [Q[i], Q[i - 1]]; }
+  else if (b.dataset.act === 'down' && i < Q.length - 1) { [Q[i + 1], Q[i]] = [Q[i], Q[i + 1]]; }
+  else if (b.dataset.act === 'dup') { Q.splice(i + 1, 0, JSON.parse(JSON.stringify(q))); toast('تم نسخ السؤال'); }
+  else if (b.dataset.act === 'del') {
+    if (!confirm(`حذف السؤال ${ar(i + 1)}؟`)) return;
+    Q.splice(i, 1); toast('تم حذف السؤال');
+  } else return;
+  Q[i] = Q[i] && PV.normalize([Q[i]])[0];
+  save(); render();
+});
+
+$('addBtn').onclick = () => {
+  Q.push(blank(Q[Q.length - 1]?.group)); save(); render();
+  const all = document.querySelectorAll('.q'); const last = all[all.length - 1];
+  last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => last.querySelector('textarea').focus(), 400);
+};
+$('resetBtn').onclick = () => {
+  if (!confirm('استرجاع الأسئلة الأصلية؟ ستُحذف تعديلاتك الحالية.')) return;
+  PV.reset(); Q = PV.defaults(); render(); toast('تم استرجاع الأسئلة الأصلية');
+};
+$('linkBtn').onclick = async () => {
+  const url = new URL('index.html', location.href).href + '#q=' + PV.encode(Q);
+  try { await navigator.clipboard.writeText(url); toast('تم نسخ رابط اللعبة بأسئلتك ✓'); }
+  catch (e) { prompt('انسخي الرابط:', url); }
+};
+$('dlBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(Q, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'أسئلة-كنز-القيمة-المنزلية.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('fileIn').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const l = PV.normalize(JSON.parse(await file.text()));
+    if (!l) throw 0;
+    Q = l; save(); render();
+    const n = Q.length;
+    toast(`تم فتح ${n >= 3 && n <= 10 ? ar(n) + ' أسئلة' : n > 10 ? ar(n) + ' سؤالًا' : n === 2 ? 'سؤالين' : 'سؤال واحد'}`);
+  } catch (err) { toast('الملف غير صالح'); }
+  e.target.value = '';
+};
+
+let toastT;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
+
+render();
+</script>
+</body>
+</html>
