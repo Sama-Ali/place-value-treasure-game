@@ -6,7 +6,7 @@ An educational Arabic web game for reviewing Grade 1 math, Chapter 1: place valu
 - At the start, the student plays all the questions or picks one group.
 - A no-code editor page lets the teacher add, delete and reorder questions, download the questions file, and copy a game link that carries her questions.
 
-# Screenshot 
+# Screenshot 📲
 <img width="1238" height="976" alt="image" src="https://github.com/user-attachments/assets/45894365-98fb-4fae-b695-060991c62214" />
 
 <img width="1244" height="984" alt="image" src="https://github.com/user-attachments/assets/34cd6bfc-fd71-405e-8e34-cc956adac4b8" />
