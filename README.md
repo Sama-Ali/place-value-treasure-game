@@ -1,11 +1,11 @@
-# كنز القيمة المنزلية 🏝️
+# Place Value Treasure 🏝️
 
-لعبة تعليمية لمراجعة الفصل الأول في الرياضيات (القيمة المنزلية حتى ١٠٠ والأنماط): تُبحر الطالبة بالقارب إلى جزيرة الكنز، وتجيب عن سؤال في كل خطوة حتى تفتح صندوق الكنز.
+An educational Arabic web game for reviewing Grade 1 math, Chapter 1: place value up to 100 and patterns. The student sails a boat to Treasure Island, answering one question per step until she opens the treasure chest.
 
-- الأسئلة من عرض المعلمة: إكمال العدد بالآحاد والعشرات، القيمة المنزلية للرقم الملوّن، العدد المناسب، العدد السابق، المقارنة بين عددين، ترتيب الأعداد، التقدير بالصور، الأنماط (أشكال وأعداد والعدّ القفزي).
-- تختار الطالبة في البداية كل الأسئلة أو مجموعة واحدة منها.
-- صفحة تعديل الأسئلة للمعلمة بدون برمجة (إضافة، حذف، ترتيب، تنزيل ملف الأسئلة، نسخ رابط اللعبة بالأسئلة).
+- Questions come from the teacher's presentation: completing numbers with tens and ones, place value of the colored digit, the missing number, the number before, comparing two numbers, ordering numbers, estimating from pictures, and patterns (shapes, numbers and skip counting).
+- At the start, the student plays all the questions or picks one group.
+- A no-code editor page lets the teacher add, delete and reorder questions, download the questions file, and copy a game link that carries her questions.
 
-إعداد الأستاذة: نشوى هبرة
+Made for Ms. Nashwa Habra.
 
-للتجريب: https://place-value-treasure-game.vercel.app/
+Play it: https://place-value-treasure-game.vercel.app/
